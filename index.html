@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkpoint JSON Viewer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: monospace;
+      background-color: #0f172a;
+      color: #e5e7eb;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #38bdf8;
+    }
+
+    pre {
+      background-color: #020617;
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      max-height: 80vh;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .loading {
+      text-align: center;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Blackbox AI Checkpoint Viewer</h1>
+  <div class="loading" id="status">Loading JSON file…</div>
+  <pre id="jsonOutput"></pre>
+
+  <script>
+    fetch('checkpoint-task-zozgjpj9-2025-12-16-21-59-20.json')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error('File not found');
+        }
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById('status').style.display = 'none';
+        document.getElementById('jsonOutput').textContent =
+          JSON.stringify(data, null, 2);
+      })
+      .catch(error => {
+        document.getElementById('status').textContent =
+          'Error loading JSON file';
+        console.error(error);
+      });
+  </script>
+
+</body>
+</html>
